@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZERO777 - Forumi i Mbështetjes</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:20px;
+}
+
+header h1{
+font-size:48px;
+color:red;
+margin:0;
+}
+
+.decor-line{
+width:90%;
+height:4px;
+background:linear-gradient(to right,#0044aa,transparent);
+margin:10px auto;
+}
+
+/* NAV */
+
+nav{
+text-align:center;
+margin-bottom:20px;
+}
+
+nav a{
+margin:0 20px;
+text-decoration:none;
+color:#003366;
+font-weight:bold;
+}
+
+nav a:hover{
+color:red;
+}
+
+/* MAIN */
+
+.forum-container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* STORY */
+
+.story{
+background:#fafafa;
+border-left:5px solid #0044aa;
+padding:18px;
+margin-bottom:25px;
+border-radius:8px;
+}
+
+.story h3{
+margin:0;
+color:#003366;
+}
+
+.story small{
+color:#777;
+}
+
+.story p{
+margin-top:10px;
+line-height:1.6;
+font-size:15px;
+}
+
+/* SUPPORT */
+
+.support{
+margin-top:10px;
+}
+
+.support button{
+margin-right:8px;
+border:none;
+background:#eee;
+padding:5px 8px;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+.support button:hover{
+background:#ddd;
+}
+
+.like{
+color:#e00000;
+font-weight:bold;
+margin-right:10px;
+}
+
+/* FORM */
+
+.new-story{
+margin-top:40px;
+padding-top:20px;
+border-top:2px solid #003366;
+}
+
+.new-story input,
+.new-story textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.new-story button{
+background:#008000;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.new-story button:hover{
+background:#006600;
+}
+
+/* FOOTER */
+
+footer{
+background:#003366;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+footer a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+}
+
+footer a:hover{
+text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ZERO777</h1>
+<div class="decor-line"></div>
+</header>
+
+<nav>
+<a href="faqjakryesore.html">Faqja Kryesore</a>
+<a href="regjistrohu.html">Regjistrohu</a>
+<a href="rrethnesh.html">Rreth Nesh</a>
+<a href="forumi.html">Forumi</a>
+<a href="faq1.html">FAQ</a>
+</nav>
+
+<div class="forum-container">
+
+<h2 style="color:#003366">Forumi i Mbështetjes</h2>
+
+<p style="font-size:14px;color:#555">
+Ky forum është një hapësirë për njerëzit që kanë përjetuar varësi nga lojërat e fatit.
+Historitë publikohen vetëm pasi miratohen nga moderatori.
+Mund të reagoni me emoji për të treguar mbështetje.
+</p>
+
+<div id="stories"></div>
+
+<div class="new-story">
+
+<h3>Ndani përvojën tuaj</h3>
+
+<form onsubmit="return submitStory()">
+
+<input id="username" placeholder="Emri (opsionale)">
+
+<textarea id="storyText"
+rows="6"
+placeholder="Shkruani historinë tuaj..."
+required></textarea>
+
+<button type="submit">
+Dërgo për Shqyrtim
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 ZERO777 |
+
+<a href="politics.html">Politika e privatësisë</a> |
+
+<a href="terms.html">Kushtet e përdorimit</a> |
+
+<a href="faq1.html">FAQ</a>
+
+</footer>
+
+<script>
+
+const API="http://localhost:3001";
+
+/* LOAD STORIES */
+
+async function loadStories(){
+
+const container=document.getElementById("stories");
+
+try{
+
+const res=await fetch(API+"/comments");
+const comments=await res.json();
+
+container.innerHTML="";
+
+if(comments.length===0){
+
+showInitialStories();
+return;
+
+}
+
+comments.forEach(renderStory);
+
+}catch{
+
+container.innerHTML="<p>Serveri nuk u gjet.</p>";
+
+}
+
+}
+
+/* RENDER STORY */
+
+function renderStory(c){
+
+const container=document.getElementById("stories");
+
+const div=document.createElement("div");
+div.className="story";
+
+const id=c._id||Math.random();
+
+const name=c.user||"Anonim";
+
+div.innerHTML=`
+
+<h3>${name}</h3>
+
+<small>${new Date(c.createdAt).toLocaleDateString()}</small>
+
+<p>${c.text}</p>
+
+<div class="support">
+
+<span class="like">
+❤️ <span id="like-${id}">
+${localStorage.getItem("like"+id)||0}
+</span>
+</span>
+
+<button onclick="like('${id}')">❤️</button>
+
+<button onclick="emoji('${id}','🤝')">🤝</button>
+
+<button onclick="emoji('${id}','💪')">💪</button>
+
+<button onclick="emoji('${id}','🙏')">🙏</button>
+
+</div>
+
+<div id="emoji-${id}"></div>
+
+`;
+
+container.appendChild(div);
+
+}
+
+/* LIKE */
+
+function like(id){
+
+let count=localStorage.getItem("like"+id)||0;
+
+count++;
+
+localStorage.setItem("like"+id,count);
+
+document.getElementById("like-"+id).innerText=count;
+
+}
+
+/* EMOJI */
+
+function emoji(id,e){
+
+const box=document.getElementById("emoji-"+id);
+
+box.innerHTML+=e+" ";
+
+}
+
+/* POST STORY */
+
+async function submitStory(){
+
+const user=document.getElementById("username").value;
+const text=document.getElementById("storyText").value;
+
+const res=await fetch(API+"/comments",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+user:user||"Anonim",
+text:text
+})
+
+});
+
+const data=await res.json();
+
+alert(data.status||data.error);
+
+document.getElementById("storyText").value="";
+document.getElementById("username").value="";
+
+}
+
+/* INITIAL STORIES */
+
+function showInitialStories(){
+
+renderStory({
+user:"Anonim",
+createdAt:new Date(),
+text:`Kam filluar me baste sportive kur isha student.
+Në fillim ishte vetëm argëtim me miqtë, disa euro këtu e atje.
+Por gradualisht fillova të luaja çdo ditë.
+Humbja para që nuk i kisha dhe fillova të marr borxhe.
+
+Një moment që nuk do ta harroj kurrë ishte kur kuptova se
+kisha shitur disa nga gjërat e mia personale vetëm për të
+pasur para për të luajtur përsëri.
+
+Familja ime nuk e dinte çfarë po ndodhte me mua.
+Kisha turp të flisja për këtë.
+Vetëm kur humba pothuajse gjithçka,
+kuptova që nuk mund ta luftoja vetëm.
+
+Sot jam duke u përpjekur të rindërtoj jetën time,
+ditë pas dite.`
+});
+
+renderStory({
+user:"Arben",
+createdAt:new Date(),
+text:`Për vite të tëra mendoja se do të fitoja një ditë të madhe
+dhe të gjitha humbjet do të zhdukeshin.
+
+Sa më shumë humbisja, aq më shumë luaja.
+Mendja ime ishte gjithmonë tek ndeshjet,
+tek bastet dhe tek ideja se "herën tjetër do fitoj".
+
+Një ditë vajza ime më pyeti pse isha gjithmonë nervoz
+dhe pse nuk dilnim më si familje.
+
+Atë ditë e kuptova se kjo varësi nuk po shkatërronte
+vetëm jetën time, por edhe familjen time.
+
+Vendosa të kërkoj ndihmë.
+
+Nuk është e lehtë.
+Ka ditë shumë të vështira.
+
+Por fakti që njerëz të tjerë ndajnë historitë e tyre
+më kujton se nuk jam vetëm në këtë luftë.`
+});
+
+}
+
+loadStories();
+
+</script>
+
+</body>
+</html>

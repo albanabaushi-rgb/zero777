@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERO777 - Regjistrohu</title>
+<style>
+/* Stili i faqes kryesore */
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;scroll-behavior:smooth;}
+header{text-align:center;padding:20px 0 10px 0;position:relative;}
+header h1{font-size:50px;color:red;margin:0;}
+.decor-line{width:90%;height:4px;background:linear-gradient(to right,#0044aa,transparent);margin:10px auto 0 auto;border-radius:50%;}
+nav{text-align:center;margin:15px 0;}
+nav a{margin:0 20px;text-decoration:none;color:#003366;font-weight:bold;}
+nav a:hover{color:red;}
+.reg-container{max-width:1200px;margin:40px auto;display:flex;gap:40px;padding:20px;}
+.services{flex:1;}
+.services h2{color:#0044aa;}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.service-box{background:white;padding:15px;border-radius:8px;cursor:pointer;border:1px solid #ccc;transition:0.3s;}
+.service-box:hover{background:#e6f0ff;}
+.service-description{display:none;margin-top:10px;font-size:14px;color:#444;}
+.register-box{flex:1;background:white;padding:25px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+.register-box h2{text-align:center;color:#cc0000;}
+input,select{width:100%;padding:10px;margin:8px 0;border-radius:5px;border:1px solid #ccc;}
+button{width:100%;padding:12px;background:#008000;color:white;border:none;border-radius:5px;cursor:pointer;font-weight:bold;}
+button:hover{background:#006600;}
+.terms{font-size:13px;margin:10px 0;}
+footer{background:#003366;color:white;text-align:center;padding:20px;margin-top:40px;}
+footer a{color:#fff;text-decoration:none;margin:0 15px;}
+footer a:hover{text-decoration:underline;}
+@media(max-width:900px){.reg-container{flex-direction:column;}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="faqjakryesore.html"><h1>ZERO777</h1></a>
+  <div class="decor-line"></div>
+</header>
+
+<nav>
+  <a href="faqjakryesore.html">Faqja Kryesore</a>
+  <a href="regjistrohu.html">Regjistrohu</a>
+  <a href="rrethnesh.html">Rreth Nesh</a>
+  <a href="forumi.html">Forumi</a>
+  <a href="faq1.html#">FAQ</a>
+</nav>
+
+<div class="reg-container">
+
+  <!-- SERVICES -->
+  <div class="services">
+      <h2>Shërbimet</h2>
+      <div class="service-grid">
+
+          <div class="service-box" onclick="toggleText(this)">
+              <strong>1. Vetëpërjashtim i menjëhershëm</strong>
+              <div class="service-description" style="text-align: justify;">
+                 Aktivizon procedurën e vetë‑përjashtimit të menjëhershëm (self‑exclusion) në të gjitha platformat e licencuara të lojërave të fatit, duke bllokuar aksesin në llogari ekzistuese dhe duke ndaluar krijimin e llogarive të reja. Masa përfshin pezullimin e autorizimit për hyrje (login), kufizimin e çdo transaksioni financiar (depozita/tërheqje) dhe ndërprerjen e komunikimeve promocionale.
+
+Vendimi hyn në fuqi menjëherë pas konfirmimit dhe zbatohet në përputhje me kuadrin rregullator për lojërat e fatit dhe politikat e mbrojtjes së lojtarit
+              </div>
+          </div>
+
+          <div class="service-box" onclick="toggleText(this)">
+              <strong>2. Bllokim i Llogarive Ekzistuese</strong>
+              <div class="service-description" style="text-align: justify;">
+                  Implementim i procedurës së mbylljes automatike të llogarive aktive në platformat e kazinosë online dhe në pikat fizike të lojërave të fatit, përfshirë pezullimin e hyrjes (login), bllokimin e transaksioneve financiare dhe çaktivizimin e të gjitha shërbimeve të lidhura me llogarinë, në përputhje me standardet e mbrojtjes së lojtarit dhe kuadrin rregullator të industrisë.
+              </div>
+          </div>
+
+          <div class="service-box" onclick="toggleText(this)">
+              <strong>3. Forum & Komunitet</strong>
+              <div class="service-description" style="text-align: justify;">
+                   Ofrohet mbështetje psikologjike e specializuar dhe akses në rrjete komunitare mbështetëse për parandalimin dhe menaxhimin e varësisë nga lojërat e fatit, duke përfshirë këshillimin individual, grupet mbështetëse dhe trajtimet psikoterapeutike sipas praktikave të njohura të kujdesit të lojtarit.
+              </div>
+          </div>
+
+          <div class="service-box" onclick="toggleText(this)">
+              <strong>4. Privatësi e Plotë</strong>
+              <div class="service-description" style="text-align: justify;">
+                   Të dhënat personale trajtohen dhe ruhen në mënyrë konfidenciale dhe të sigurt, në përputhje me kërkesat ligjore të ligjit për mbrojtjen e të dhënave personale dhe standardet e industrisë për privatësinë dhe sigurinë e informacionit.
+              </div>
+          </div>
+
+      </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="register-box">
+      <h2>Regjistrohu</h2>
+
+      <form action="/register" method="POST">
+          <input type="text" name="emri" placeholder="Emër" required>
+          <input type="text" name="mbiemri" placeholder="Mbiemër" required>
+          <input type="text" name="idNumber" placeholder="Numër ID" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="tel" name="telefoni" placeholder="Numër Kontakti" required>
+
+          <label>Kohëzgjatja e përjashtimit:</label>
+          <select name="kohezgjatja" required>
+              <option value="">Zgjidhni...</option>
+              <option value="6 muaj">6 muaj</option>
+              <option value="1 vit">1 vit</option>
+              <option value="3 vite">3 vite</option>
+              <option value="3 vite me rinovim automatik">3 vite me rinovim automatik</option>
+              <option value="pergjithmone">Përgjithmonë</option>
+          </select>
+
+          <input type="password" name="password" placeholder="Fjalëkalimi" required>
+          <input type="password" name="passwordConfirm" placeholder="Konfirmo Fjalëkalimin" required>
+
+          <div class="terms">
+              <input type="checkbox" name="terms" required>
+              Pranoj <a href="politics.html">Politikën e Privatësisë</a> dhe <a href="terms.html">Rregullat e Përdorimit</a>
+          </div>
+
+          <button type="submit">Konfirmo kërkesën</button>
+      </form>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 ZERO777 |
+  <a href="politics.html">Politika e Privatësisë</a> |
+  <a href="terms.html">Kushtet e Përdorimit</a> |
+  <a href="faq1.html">FAQ</a>
+</footer>
+
+<script>
+function toggleText(element){
+  const desc = element.querySelector(".service-description");
+  desc.style.display = desc.style.display === "block" ? "none" : "block";
+}
+
+// Kontroll i fjalëkalimit para dërgimit
+document.querySelector('form').addEventListener('submit', function(e){
+  const pass1 = this.password.value;
+  const pass2 = this.passwordConfirm.value;
+  if(pass1 !== pass2){
+    alert("Fjalëkalimet nuk përputhen!");
+    e.preventDefault();
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERO777 - Faqja Kryesore</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:20px 0 10px 0;
+}
+
+header h1{
+    font-size:50px;
+    color:red;
+    margin:0;
+}
+
+.decor-line{
+    width:90%;
+    height:4px;
+    background:linear-gradient(to right, #0044aa, transparent);
+    margin:10px auto 0 auto;
+    border-radius:50%;
+}
+
+/* NAV */
+nav{
+    text-align:center;
+    margin:15px 0;
+}
+
+nav a{
+    margin:0 20px;
+    text-decoration:none;
+    color:#003366;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:red;
+}
+
+/* HERO */
+.hero{
+    max-width:1200px;
+    margin:40px auto;
+    background:#ffffff;
+    padding:50px 30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.hero h2{
+    color:red;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:16px;
+    color:#333;
+    line-height:0.2;
+    margin-bottom:25px;
+}
+
+.hero button{
+    padding:12px 25px;
+    background:#0044aa;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero button:hover{
+    background:#002f73;
+}
+
+/* SERVICES */
+.info-section{
+    max-width:1100px;
+    margin:40px auto;
+    padding:30px;
+    background:white;
+    border-radius:10px;
+}
+
+.info-section h2{
+    color:#0044aa;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.service-box{
+    background:#f9f9f9;
+    border:1px solid #ccc;
+    border-radius:10px;
+    padding:20px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.service-box:hover{
+    background:#e6f0ff;
+    transform:translateY(-5px);
+}
+
+.service-box h3{
+    color:#003366;
+    margin-bottom:10px;
+}
+
+.service-box p{
+    color:#555;
+    font-size:14px;
+}
+
+.more-link{
+    color:#0044aa;
+    font-size:14px;
+    text-decoration:underline;
+    cursor:pointer;
+}
+
+.more-content{
+    display:none;
+    margin-top:10px;
+    color:#222;
+    font-size:14px;
+}
+
+/* STATISTICS */
+.stats-section{
+    max-width:1100px;
+    margin:40px auto;
+    padding:30px;
+    background:#e6f0ff;
+    border-radius:10px;
+    text-align:center;
+}
+
+.stats-section h2{
+    color:#003366;
+    margin-bottom:20px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.stat-box h3{
+    margin-top:0;
+    color:red;
+}
+
+.stat-box p{
+    font-size:14px;
+    color:#333;
+}
+
+/* NEWS */
+.news-section{
+    max-width:1100px;
+    margin:40px auto;
+    padding:30px;
+    background:white;
+    border-radius:10px;
+}
+
+.news-section h2{
+    text-align:center;
+    color:#0044aa;
+    margin-bottom:25px;
+}
+
+.news-item{
+    padding:15px 0;
+    border-bottom:1px solid #ccc;
+}
+
+.news-item h4{
+    margin:0 0 5px 0;
+    color:#003366;
+}
+
+.news-item small{
+    color:#777;
+}
+
+.news-item p{
+    color:#555;
+    margin:0;
+}
+
+/* HELP SECTION */
+.help-section{
+    max-width:1100px;
+    margin:40px auto;
+    padding:25px;
+    background:#fff3f3;
+    border-radius:10px;
+    text-align:center;
+    font-size:15px;
+}
+
+/* FOOTER */
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .service-grid, .stats-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="faqjakryesore.html" style="text-decoration:none;">
+    <h1>ZERO777</h1>
+  </a>
+  <div class="decor-line"></div>
+</header>
+
+<nav>
+  <a href="faqjakryesore.html">Faqja Kryesore</a>
+  <a href="regjistrohu.html">Regjistrohu</a>
+  <a href="rrethnesh.html">Rreth Nesh</a>
+  <a href="forumi.html">Forumi</a>
+  <a href="faq1.html#">FAQ</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h2>Mbikëqyrje Institucionale dhe Kontroll i Aktivitetit të Lojërave të Fatit</h2>
+    <p>
+       ZERO777 funksionon në përputhje me të gjitha ligjet dhe rregulloret kombëtare për lojërat e fatit. Licencimi nga autoritetet kompetente garanton:
+        <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a>
+    </p>
+    <div class="more-content">
+            <p>Përdorim të ligjshëm: të gjitha aktivitetet e platformës janë monitoruar dhe aprovuar nga instancat ligjzbatuese. </p>
+            <p>Siguri për përdoruesit: sistemet teknologjike të mbrojtjes parandalojnë aksesin e paautorizuar dhe manipulimin e fondeve.</p>
+            <p>Transparencë: informacion i qartë mbi termat dhe kushtet e përdorimit, përfshirë detajet mbi vetëpërjashtimin, limitet e depozitave dhe menaxhimin e llogarive.</p>
+    </div>
+    <button onclick="location.href='regjistrohu.html'">Aktivizo Vetëpërjashtimin</button>
+</div>
+
+<!-- SERVICES -->
+<div class="info-section" id="services">
+    <h2>Shërbimet kryesore</h2>
+    <div class="service-grid">
+        <div class="service-box">
+            <h3>Vetëpërjashtim i menjëhershëm</h3>
+            <p>Përdoruesit kanë mundësinë të aktivizojnë vetëpërjashtimin për një periudhë të caktuar ose të përhershme. Ky proces përfshin: <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a></p>
+            <div class="more-content">
+            <ol>
+            <li style="text-align: justify;">Bllokimin e hyrjes dhe transaksioneve në të gjitha platformat e licencuara, për të siguruar që përdoruesi nuk mund të kryejë aktivitete të lojërave të fatit gjatë periudhës së vetëpërjashtimit.</li>
+            <li style="text-align: justify;">Menaxhimin e limitit të depozitave dhe humbjeve, për ata që nuk duan të vetëpërjashtohen plotësisht, por kërkojnë kontroll më të rreptë mbi aktivitetin e tyre.</li>
+            <li style="text-align: justify;">Opsione për përjashtim për familjarët në rast se ekziston autorizim ligjor, për të mbrojtur individët e rrezikuar nga lojërat e fatit.</li>
+            </ol>                 
+            </div>
+        </div>
+        <div class="service-box">
+            <h3>Mbështetje psikologjike dhe komunitare</h3>
+            <p>Ofrimi i këshillimit profesional dhe grupeve mbështetëse për menaxhimin e varësisë nga lojërat e fatit. <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a></p>
+            <div class="more-content">
+                <p>Platforma ofron:
+                <ol>
+                <li style="text-align: justify;">Këshillim individual dhe në grup nga profesionistë të licencuar në trajtimin e varësisë nga lojërat e fatit.</li>
+                <li style="text-align: justify;">Grupet mbështetëse online dhe fizike, ku përdoruesit mund të ndajnë përvojat dhe të marrin këshilla të personalizuara.</li>
+                <li style="text-align: justify;">Materiale edukative dhe udhëzime praktike për menaxhimin e impulsit të lojërave të fatit dhe njohjen e shenjave të varësisë.</li>
+                </ol>
+            </div>
+        </div>
+        <div class="service-box">
+            <h3>Mbyllja e llogarive</h3>
+            <p>Mbyllje automatike e llogarive aktive online dhe në pikat fizike, duke garantuar përputhshmëri me standardet institucionale dhe ligjore. <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a></p>
+            <div class="more-content">
+                <ol>
+                    <li style="text-align: justify;">Mbyllje automatike: Llogaritë aktive, si online ashtu edhe në pikat fizike, mund të mbyllen automatikisht sipas kërkesës së përdoruesit ose sipas rekomandimit të autoriteteve ligjore. </li>
+                    <li style="text-align: justify;">Monitorim dhe raportim: çdo aktivitet i lidhur me vetëpërjashtimin ose bllokimin e llogarive dokumentohet në përputhje me standardet institucionale dhe ligjore, për transparencë dhe auditim.</li>
+                </ol>
+            </div>
+        </div>
+        <div class="service-box">
+            <h3>Siguria dhe privatësia e të dhënave</h3>
+            <p>Të dhënat personale trajtohen konfidencialisht, sipas ligjit për mbrojtjen e të dhënave dhe rregullave të industrisë. <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a></p>
+            <div class="more-content">
+                <ol>
+                    <li style="text-align: justify;">Të dhënat trajtohen konfidencialisht, në përputhje me ligjin për mbrojtjen e të dhënave personale.</li>
+                    <li style="text-align: justify;">Politika e privatësisë është përditësuar rregullisht për të reflektuar standardet më të fundit të industrisë dhe kërkesat ligjore.</li>
+                    <li style="text-align: justify;">Informacioni mbi përdoruesit përdoret vetëm për menaxhimin e llogarive, vetëpërjashtimin dhe mbështetjen profesionale, duke u garantuar se nuk ndahen me palë të treta pa autorizim.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STATISTICS -->
+<div class="stats-section">
+    <h2>Statistika dhe impakti</h2>
+    <div class="stats-grid">
+        <div class="stat-box">
+            <h3>1000+</h3>
+            <p>Përdorues kanë aktivizuar vetëpërjashtimin vitin e kaluar.</p>
+        </div>
+        <div class="stat-box">
+            <h3>200+</h3>
+            <p>Konsulta psikologjike dhe seanca mbështetëse janë ofruar këtë vit.</p>
+        </div>
+        <div class="stat-box">
+            <h3>100%</h3>
+            <p>Të dhënat trajtohen në përputhje të plotë me standardet ligjore dhe institucionale.</p>
+        </div>
+    </div>
+</div>
+
+<!-- NEWS -->
+<div class="news-section">
+    <h2>Njoftime zyrtare</h2>
+    <div class="news-item">
+        <h4>Udhëzuesi për vetëpërjashtimin</h4>
+        <small>15 Shkurt 2026</small>
+        <p>Udhëzuesi institucional për aktivizimin e vetëpërjashtimit është publikuar. <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a></p>
+        <div class="more-content">
+            <p>Procesi i detajuar i vetëpërjashtimit është i publikuar dhe i aksesueshëm për të gjithë përdoruesit. Përfshin udhëzime për regjistrimin, aktivizimin dhe zgjatjen e periudhave të vetëpërjashtimit.
+             Për familjarët me autorizim ligjor, ofrohen procedura të qarta për të mbrojtur të afërmit nga aksesimi i lojërave të fatit.</p>
+        </div>
+    </div>
+    <div class="news-item">
+        <h4>Udhëzime të reja ligjore për familjarët</h4>
+        <small>10 Shkurt 2026</small>
+        <p>Si të aktivizohet përjashtimi për familjarët kur ke një autorizim ligjor. <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a></p>
+        <div class="more-content">
+            <p>Ky dokument shpjegon procedurat që familjarët mund të ndjekin për të mbështetur individin që kërkon vetëpërjashtim dhe këshillat e ekspertëve ligjorë dhe psikologjikë.</p>
+        </div>
+    </div>
+    <div class="news-item">
+        <h4>Përditësimi i Politikës së Privatësisë</h4>
+        <small>20 Janar 2026</small>
+        <p>Politika e privatësisë është përditësuar sipas ligjit për mbrojtjen e të dhënave. <a class="more-link" onclick="toggleMore(this)">Lexo më shumë...</a></p>
+        <div class="more-content">
+            <p>Ky dokument shpjegon mënyrën sesi ruhen dhe përdoren të dhënat tuaja personale, duke garantuar siguri dhe konfidencialitet të plotë. Për më shumë informacion, mund të kontaktoni ekipin tonë mbështetës.</p>
+        </div>
+    </div>
+</div>
+
+<!-- HELP SECTION -->
+<div class="help-section">
+    <h2>Keni nevojë për ndihmë?</h2>
+    <p>Nëse mendoni se lojërat e fatit po ndikojnë negativisht në jetën tuaj, kërkoni ndihmë profesionale.</p>
+    <p>Email: <a href="mailto:support@zero777.org">support@zero777.org</a></p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 ZERO777 |
+    <a href="politics.html">Politika e Privatësisë</a> |
+    <a href="terms.html">Kushtet e Përdorimit</a> |
+    <a href="faq1.html">FAQ</a>
+</footer>
+
+<script>
+function toggleMore(el){
+    const parent = el.parentElement;
+    const more = parent.nextElementSibling;
+    if(more.style.display === 'block'){
+        more.style.display = 'none';
+        el.textContent = 'Lexo më shumë...';
+    } else {
+        more.style.display = 'block';
+        el.textContent = 'Mbyll';
+    }
+}
+</script>
+
+</body>
+</html>
